@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ismatbd26-jpg.github.io/pet-connect/sitemap.xml
