@@ -28,6 +28,8 @@ If you name the repository something other than `pet-connect`, replace `pet-conn
 | File | What it is |
 |---|---|
 | `index.html` | Home: contains every section |
+| `survey.html` + `survey.js` | Survey with a “Did you know?” fact after each answer, bottle guide and bottle calculator. Questions and facts are edited in `survey.js` |
+| `setup/google-sheet-script.txt` | Script that saves survey answers to a Google Sheet (see below) |
 | `purpose.html`, `community.html`, `about.html`, `journal.html`, `location.html`, `support.html` | Individual pages |
 | `content.js` | **Edit this** for contact details and journal entries |
 | `styles.css` | Look and layout |
@@ -36,6 +38,23 @@ If you name the repository something other than `pet-connect`, replace `pet-conn
 | `assets/social.jpg` | Preview image shown when the link is shared on Facebook, LinkedIn or WhatsApp |
 | `sitemap.xml`, `robots.txt` | Help search engines find every page |
 | `favicon.svg`, `404.html`, `.nojekyll` | Browser tab icon, "page not found" page, GitHub Pages setting |
+
+## Collect survey answers in a Google Sheet (free, about 5 minutes)
+
+The survey works for visitors straight away, but answers are only saved once this is set up. Answers are anonymous: no names, phone numbers or emails are asked for.
+
+1. Signed in to Google as the project owner, create a new Google Sheet named `PET Connect survey`.
+2. In the sheet, open **Extensions → Apps Script**. Delete what is there, paste everything from `setup/google-sheet-script.txt`, and click **Save**.
+3. Click **Deploy → New deployment**. Choose type **Web app**. Set **Execute as: Me** and **Who has access: Anyone**. Click **Deploy** and allow the permissions Google asks for.
+4. Copy the **Web app URL** (it starts with `https://script.google.com/macros/s/`).
+5. In GitHub, open `content.js`, click the pencil icon, paste the URL between the quotes of `surveyEndpoint: ""`, and commit.
+6. Take the survey once on the live site. A new row should appear in the **Responses** tab within a few seconds.
+
+Each row holds the time, the answer codes for the nine questions and the language used. To analyse, use a pivot table or **Insert → Chart** in Google Sheets. The URL is public in the website code, so anyone could send junk rows; check for odd bursts before reporting numbers.
+
+## Edit survey questions and facts
+
+Open `survey.js`. Each question has its Bangla and English text, its options (`[code, Bangla, English]`) and the fact shown after it, with a source link. Keep option codes unchanged once answers are being collected, so old and new rows match. Only add facts you have checked against the source.
 
 ## Edit page text
 

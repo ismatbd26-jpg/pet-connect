@@ -11,6 +11,11 @@ window.SITE_CONTENT = {
   whatsapp: "",       // international format, digits only, e.g. "8801XXXXXXXXX" -> shows a WhatsApp button
   phone: "",          // e.g. "+8801XXXXXXXXX" -> shows a "Call" button
 
+  // ---- Survey answers -> Google Sheet (see README, "Collect survey answers") ----
+  // Paste the Apps Script web app URL here (starts with https://script.google.com/).
+  // Leave "" and the survey still works for visitors, but answers are not saved.
+  surveyEndpoint: "",
+
   // ---- Journal entries (newest first) ------------------------------
   // category: "Project update", "Newsletter" or "Policy watch"
   // status (Policy watch only): "Background information", "Proposed policy" or "Adopted decision"
@@ -21,27 +26,27 @@ window.SITE_CONTENT = {
     {
       category: "Project update", date: "2026-11-14",
       title: "Beginning with Mohakhali",
-      title_bn: "মহাখালী দিয়ে শুরু",
+      title_bn: "শুরুটা মহাখালী থেকে",
       summary: "A local focus for understanding how PET recovery can become easier to participate in.",
-      summary_bn: "PET বোতল সংগ্রহে অংশ নেওয়া কীভাবে সহজ করা যায়, তা বোঝার জন্য একটি স্থানীয় মনোযোগ।",
+      summary_bn: "বোতল রিসাইকেলে অংশ নেওয়া কীভাবে সহজ করা যায়, তা বুঝতে আমরা কাজ শুরু করছি নিজেদের এলাকা থেকে।",
       body: "Our initiative is in development. We are preparing to understand the needs of workplaces, local sellers and collection partners in Mohakhali.\nResearch and partnership conversations will guide the next stage. No collection service has launched.",
-      body_bn: "আমাদের উদ্যোগটি উন্নয়ন পর্যায়ে আছে। মহাখালীর কর্মস্থল, স্থানীয় বিক্রেতা ও সংগ্রহ অংশীদারদের চাহিদা বোঝার প্রস্তুতি চলছে।\nগবেষণা ও অংশীদারত্বের আলোচনা পরের ধাপ ঠিক করবে। কোনো সংগ্রহ সেবা এখনো চালু হয়নি।"
+      body_bn: "উদ্যোগটি এখনো তৈরির পর্যায়ে। মহাখালীর অফিস, দোকান আর সংগ্রাহকদের কী দরকার, তা বোঝার প্রস্তুতি চলছে।\nগবেষণা আর অংশীদারদের সঙ্গে আলোচনার ভিত্তিতেই পরের ধাপ ঠিক হবে। বোতল সংগ্রহের কোনো সেবা এখনো চালু হয়নি।"
     },
     {
       category: "Newsletter", date: "2026-11-14",
       title: "Introducing the Circular Journal",
-      title_bn: "সার্কুলার জার্নালের সূচনা",
+      title_bn: "শুরু হলো সার্কুলার জার্নাল",
       summary: "A home for project notes, community perspectives and responsible recycling ideas.",
-      summary_bn: "প্রকল্পের নোট, কমিউনিটির ভাবনা ও দায়িত্বশীল রিসাইক্লিং ধারণার একটি জায়গা।",
+      summary_bn: "প্রকল্পের খবর, এলাকার মানুষের ভাবনা আর রিসাইক্লিংয়ের নানা আইডিয়া—সব এক জায়গায়।",
       body: "This opening edition introduces our public journal. Future editions will share approved project updates and opportunities to participate.\nDetailed research records and personal stakeholder information will remain private. Email subscriptions are not yet enabled.",
-      body_bn: "এই প্রথম সংখ্যায় আমাদের জার্নালের পরিচয়। পরের সংখ্যাগুলোতে অনুমোদিত প্রকল্প হালনাগাদ ও অংশগ্রহণের সুযোগের কথা থাকবে।\nবিস্তারিত গবেষণা তথ্য ও অংশীজনদের ব্যক্তিগত তথ্য গোপন থাকবে। ইমেইল সাবস্ক্রিপশন এখনো চালু হয়নি।"
+      body_bn: "প্রথম সংখ্যায় জার্নালের সঙ্গে পরিচয়। সামনের সংখ্যাগুলোতে থাকবে প্রকল্পের খবর আর যুক্ত হওয়ার সুযোগ।\nগবেষণার বিস্তারিত তথ্য আর কারও ব্যক্তিগত তথ্য প্রকাশ করা হবে না। ইমেইলে খবর পাওয়ার ব্যবস্থা এখনো চালু হয়নি।"
     },
     {
       category: "Policy watch", status: "Adopted decision", date: "2026-08-13",
       title: "Bangladesh gazettes EPR Guidelines for plastic waste",
-      title_bn: "প্লাস্টিক বর্জ্যে EPR নির্দেশিকা গেজেট আকারে প্রকাশ",
+      title_bn: "প্লাস্টিক বর্জ্যের দায় এখন কোম্পানির: EPR নির্দেশিকা জারি",
       summary: "The EPR Guidelines on Plastic Waste Management, 2026 make producers, importers and brand owners responsible for plastic after use.",
-      summary_bn: "প্লাস্টিক বর্জ্য ব্যবস্থাপনায় EPR নির্দেশিকা, ২০২৬ উৎপাদক, আমদানিকারক ও ব্র্যান্ড মালিকদের ব্যবহারের পরের প্লাস্টিকের দায়িত্ব দিয়েছে।",
+      summary_bn: "নতুন নির্দেশিকা অনুযায়ী, ব্যবহারের পর প্লাস্টিক সংগ্রহ আর রিসাইকেলের দায়িত্ব এখন উৎপাদক, আমদানিকারক ও ব্র্যান্ডগুলোর।",
       body: "The Ministry of Environment, Forest and Climate Change published the guidelines in the gazette on 13 August 2026. Obligated producers, importers and brand owners must collect at least 15% and recycle 7.5% of their plastic waste in the first two years, rising to 30% and 15% in later years. Export-only production is excluded.\nRelevance to PET Connect: organised collection from offices and workplaces may become more valuable as obligated companies look for collection partners. This is our reading, not an official position.",
       body_bn: "পরিবেশ, বন ও জলবায়ু পরিবর্তন মন্ত্রণালয় ১৩ আগস্ট ২০২৬ নির্দেশিকাটি গেজেট আকারে প্রকাশ করে। দায়বদ্ধ উৎপাদক, আমদানিকারক ও ব্র্যান্ড মালিকদের প্রথম দুই বছরে অন্তত ১৫% প্লাস্টিক বর্জ্য সংগ্রহ ও ৭.৫% রিসাইকেল করতে হবে; পরের বছরগুলোতে তা বেড়ে ৩০% ও ১৫% হবে। শুধু রপ্তানির জন্য উৎপাদন এর বাইরে।\nPET Connect-এর জন্য তাৎপর্য: দায়বদ্ধ কোম্পানিগুলো সংগ্রহ অংশীদার খুঁজলে অফিস ও কর্মস্থল থেকে সংগঠিত সংগ্রহের গুরুত্ব বাড়তে পারে। এটি আমাদের বিশ্লেষণ, দাপ্তরিক অবস্থান নয়।",
       sourceLabel: "Ministry policy & legislation directory",
@@ -51,13 +56,13 @@ window.SITE_CONTENT = {
     {
       category: "Policy watch", status: "Background information", date: "",
       title: "Follow the global plastics conversation",
-      title_bn: "বৈশ্বিক প্লাস্টিক আলোচনার খোঁজ রাখুন",
+      title_bn: "প্লাস্টিক নিয়ে বিশ্বজুড়ে কী আলোচনা চলছে",
       summary: "Official UNEP resources on the international process addressing plastic pollution.",
-      summary_bn: "প্লাস্টিক দূষণ মোকাবিলার আন্তর্জাতিক প্রক্রিয়া নিয়ে UNEP-এর দাপ্তরিক তথ্যসূত্র।",
+      summary_bn: "প্লাস্টিক দূষণ ঠেকাতে আন্তর্জাতিক উদ্যোগ নিয়ে UNEP-এর অফিশিয়াল তথ্য।",
       body: "Background resource—not an announcement of a new or adopted decision. Follow the official UNEP process page for documents and developments. Future summaries here will include the event date, decision status and original source.",
-      body_bn: "পটভূমি তথ্য — নতুন বা গৃহীত কোনো সিদ্ধান্তের ঘোষণা নয়। নথি ও অগ্রগতির জন্য UNEP-এর দাপ্তরিক পাতা দেখুন। এখানে ভবিষ্যতের সারসংক্ষেপে ঘটনার তারিখ, সিদ্ধান্তের অবস্থা ও মূল সূত্র থাকবে।",
+      body_bn: "এটি পটভূমি তথ্য—নতুন কোনো সিদ্ধান্তের খবর নয়। সর্বশেষ নথি ও অগ্রগতি জানতে UNEP-এর অফিশিয়াল পাতা দেখুন। সামনে এখানে যে খবর দেওয়া হবে, তাতে তারিখ, সিদ্ধান্তের অবস্থা আর মূল সূত্র উল্লেখ থাকবে।",
       sourceLabel: "Visit UNEP’s official process page",
-      sourceLabel_bn: "UNEP-এর দাপ্তরিক পাতা দেখুন",
+      sourceLabel_bn: "UNEP-এর অফিশিয়াল পাতা দেখুন",
       sourceUrl: "https://www.unep.org/inc-plastic-pollution"
     }
   ]

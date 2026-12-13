@@ -1,0 +1,28 @@
+/*
+  PET Connect survey -> Google Sheet
+  Paste this whole file into Extensions > Apps Script of a new Google Sheet,
+  then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
+  Copy the web app URL into surveyEndpoint in content.js.
+  Answers arrive anonymously: no names, phones or emails are collected.
+*/
+const SHEET_NAME = 'Responses';
+const FIELDS = ['role', 'area', 'bottles', 'route', 'separate', 'willing', 'contact', 'motivation', 'vangari', 'lang'];
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+    if (sh.getLastRow() === 0) sh.appendRow(['timestamp'].concat(FIELDS));
+    const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    // keep only short plain codes; block spreadsheet formulas
+    const clean = v => String(v == null ? '' : v).slice(0, 40).replace(/^[=+\-@]/, "'");
+    sh.appendRow([new Date()].concat(FIELDS.map(f => clean(d[f]))));
+    return ContentService.createTextOutput('ok');
+  } catch (err) {
+    return ContentService.createTextOutput('error');
+  } finally {
+    lock.releaseLock();
+  }
+}
