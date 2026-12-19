@@ -103,33 +103,52 @@
   drawContacts(); onLangChange.push(drawContacts);
 
   /* ---------- Enquiry form ---------- */
+  var ENQ = {
+    bn: { sent: 'ধন্যবাদ! আপনার বার্তা প্রকল্প দলের কাছে পৌঁছেছে। শিগগিরই ইমেইলে উত্তর দেওয়া হবে।', sending: 'পাঠানো হচ্ছে…', consent: 'বার্তা পাঠাতে সম্মতির ঘরে টিক দিন।', failed: 'বার্তাটি পাঠানো যায়নি। খসড়াটি আপনার ডিভাইসে নামানো হয়েছে; পরে আবার চেষ্টা করুন।', draftBtn: 'বার্তার খসড়া ডাউনলোড করুন ↓', draftNote: 'প্রকল্পপ্রধানকে পাঠানোর জন্য একটি বার্তা তৈরি করুন। এই ওয়েবসাইট এখনো নিজে কিছু পাঠায় না বা জমা রাখে না।' },
+    en: { sent: 'Thank you! Your message has reached the project team. We will reply by email.', sending: 'Sending…', consent: 'Please tick the consent box to send your message.', failed: 'The message could not be sent. A draft has been saved to your device; please try again later.', draftBtn: 'Download enquiry draft ↓', draftNote: 'Create a message to share with the project lead. Nothing is submitted or stored by this website yet.' }
+  };
+  function e(k) { return ENQ[lang()][k]; }
   var ROLE_HASH = { seller: 'Seller / institution', collector: 'Collector / buyer', ngo: 'NGO / funding partner', research: 'Research / community partner' };
+  var sheetUrl = String(config.surveyEndpoint || '').trim();
+  var hasSheet = /^https:\/\/script\.google\.com\//.test(sheetUrl);
   document.querySelectorAll('form.interest').forEach(function (form) {
     var select = form.querySelector('select[name="role"]');
     var role = ROLE_HASH[location.hash.slice(1)] || new URLSearchParams(location.search).get('role');
     if (role && Array.prototype.some.call(select.options, function (o) { return o.value === role; })) select.value = role;
-    var status = form.querySelector('.form-status');
-    function mailMode() {
-      if (!config.contactEmail) return;
-      form.querySelector('.submit').textContent = m('mailBtn');
-      form.querySelector('.form-note').textContent = m('mailNote');
+    var status = form.querySelector('.form-status'), btn = form.querySelector('.submit'), consentBox = form.querySelector('.consent');
+    function mode() {
+      if (hasSheet) return;
+      if (consentBox) consentBox.hidden = true;
+      if (config.contactEmail) { btn.textContent = m('mailBtn'); form.querySelector('.form-note').textContent = m('mailNote'); }
+      else { btn.textContent = e('draftBtn'); form.querySelector('.form-note').textContent = e('draftNote'); }
     }
-    mailMode(); onLangChange.push(mailMode);
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
+    mode(); onLangChange.push(mode);
+    function download(text) {
+      var u = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+      var a = document.createElement('a'); a.href = u; a.download = 'PET-Connect-enquiry.txt'; document.body.append(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 1500);
+    }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
       var d = new FormData(form);
       var name = String(d.get('name') || '').trim(), email = String(d.get('email') || '').trim(), msg = String(d.get('message') || '').trim();
       if (!name || !msg || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.textContent = m('missing'); return; }
       var text = 'PET Connect enquiry\nName: ' + name + '\nEmail: ' + email + '\nInterest: ' + d.get('role') + '\n\n' + msg;
+      if (hasSheet) {
+        if (!d.get('consent')) { status.textContent = e('consent'); return; }
+        btn.disabled = true; status.textContent = e('sending');
+        fetch(sheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ type: 'enquiry', name: name, email: email, role: d.get('role'), message: msg, lang: lang() }) })
+          .then(function () { status.textContent = e('sent'); form.reset(); },
+                function () { download(text); status.textContent = e('failed'); })
+          .then(function () { btn.disabled = false; });
+        return;
+      }
       if (config.contactEmail) {
         location.href = 'mailto:' + encodeURIComponent(config.contactEmail) + '?subject=' + encodeURIComponent('PET Connect — partnership enquiry') + '&body=' + encodeURIComponent(text);
-        status.textContent = m('mailOpened');
-      } else {
-        var u = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-        var a = document.createElement('a'); a.href = u; a.download = 'PET-Connect-enquiry.txt'; document.body.append(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(u); }, 1500);
-        status.textContent = m('downloaded');
+        status.textContent = m('mailOpened'); return;
       }
+      download(text); status.textContent = m('downloaded');
     });
   });
 

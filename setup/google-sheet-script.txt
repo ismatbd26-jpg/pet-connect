@@ -1,24 +1,30 @@
 /*
-  PET Connect survey -> Google Sheet
-  Paste this whole file into Extensions > Apps Script of a new Google Sheet,
-  then Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone).
-  Copy the web app URL into surveyEndpoint in content.js.
-  Answers arrive anonymously: no names, phones or emails are collected.
+  PET Connect: survey answers AND enquiry messages -> one Google Sheet
+  1. Open the Google Sheet > Extensions > Apps Script. Replace everything with this file and Save.
+  2. First time: Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone) > Deploy.
+     Already deployed before: Deploy > Manage deployments > pencil icon > Version: New version > Deploy
+     (this keeps the same URL, so content.js does not change).
+  3. Put the web app URL in surveyEndpoint in content.js. Survey answers go to the "Responses" tab,
+     messages from the Get involved form go to the "Enquiries" tab.
 */
-const SHEET_NAME = 'Responses';
-const FIELDS = ['role', 'area', 'bottles', 'route', 'separate', 'willing', 'contact', 'motivation', 'vangari', 'lang'];
+const SURVEY_FIELDS = ['role', 'area', 'bottles', 'route', 'separate', 'willing', 'contact', 'motivation', 'vangari', 'lang'];
+const ENQUIRY_FIELDS = ['name', 'email', 'role', 'message', 'lang'];
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.tryLock(10000);
   try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-    if (sh.getLastRow() === 0) sh.appendRow(['timestamp'].concat(FIELDS));
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
-    // keep only short plain codes; block spreadsheet formulas
-    const clean = v => String(v == null ? '' : v).slice(0, 40).replace(/^[=+\-@]/, "'");
-    sh.appendRow([new Date()].concat(FIELDS.map(f => clean(d[f]))));
+    const isEnquiry = d.type === 'enquiry';
+    const fields = isEnquiry ? ENQUIRY_FIELDS : SURVEY_FIELDS;
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const name = isEnquiry ? 'Enquiries' : 'Responses';
+    const sh = ss.getSheetByName(name) || ss.insertSheet(name);
+    if (sh.getLastRow() === 0) sh.appendRow(['timestamp'].concat(fields));
+    const max = isEnquiry ? 2500 : 40;
+    // limit length and block spreadsheet formulas
+    const clean = v => String(v == null ? '' : v).slice(0, max).replace(/^[=+\-@]/, "'");
+    sh.appendRow([new Date()].concat(fields.map(f => clean(d[f]))));
     return ContentService.createTextOutput('ok');
   } catch (err) {
     return ContentService.createTextOutput('error');

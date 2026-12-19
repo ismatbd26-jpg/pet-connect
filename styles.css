@@ -246,3 +246,5 @@ html[data-lang="bn"] .opt{font-size:17px}
   .cta-band{padding:40px 5%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13.5px;line-height:1.5}
+.consent input{width:20px;min-height:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--green)}

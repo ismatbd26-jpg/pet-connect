@@ -39,7 +39,7 @@ If you name the repository something other than `pet-connect`, replace `pet-conn
 | `sitemap.xml`, `robots.txt` | Help search engines find every page |
 | `favicon.svg`, `404.html`, `.nojekyll` | Browser tab icon, "page not found" page, GitHub Pages setting |
 
-## Collect survey answers in a Google Sheet (free, about 5 minutes)
+## Collect survey answers and enquiry messages in a Google Sheet (free, about 5 minutes)
 
 The survey works for visitors straight away, but answers are only saved once this is set up. Answers are anonymous: no names, phone numbers or emails are asked for.
 
@@ -50,7 +50,9 @@ The survey works for visitors straight away, but answers are only saved once thi
 5. In GitHub, open `content.js`, click the pencil icon, paste the URL between the quotes of `surveyEndpoint: ""`, and commit.
 6. Take the survey once on the live site. A new row should appear in the **Responses** tab within a few seconds.
 
-Each row holds the time, the answer codes for the nine questions and the language used. To analyse, use a pivot table or **Insert → Chart** in Google Sheets. The URL is public in the website code, so anyone could send junk rows; check for odd bursts before reporting numbers.
+Survey answers go to the **Responses** tab and messages from the Get involved form go to the **Enquiries** tab (name, email, interest, message). Until the URL is set, the form falls back to downloading a draft. If you already deployed the old script, paste the new one, then use **Deploy → Manage deployments → pencil → New version → Deploy** so the URL stays the same.
+
+Each survey row holds the time, the answer codes for the nine questions and the language used. To analyse, use a pivot table or **Insert → Chart** in Google Sheets. The URL is public in the website code, so anyone could send junk rows; check for odd bursts before reporting numbers.
 
 ## Edit survey questions and facts
 
