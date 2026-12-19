@@ -14,7 +14,7 @@ window.SITE_CONTENT = {
   // ---- Survey answers -> Google Sheet (see README, "Collect survey answers") ----
   // Paste the Apps Script web app URL here (starts with https://script.google.com/).
   // Leave "" and the survey still works for visitors, but answers are not saved.
-  surveyEndpoint: "",
+  surveyEndpoint: "https://script.google.com/macros/s/AKfycbz9spRad2WaZyW3XlJplNKRcQdu_-6MwBDjMVIUdDtAXG9aRlbPAoiFGf9KdFdQubcK/exec",
 
   // ---- Journal entries (newest first) ------------------------------
   // category: "Project update", "Newsletter" or "Policy watch"
