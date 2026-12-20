@@ -56,8 +56,8 @@
     s: ['The Financial Express', 'https://thefinancialexpress.com.bd/trade/bangladesh-enforces-2026-epr-guidelines-divides-plastic-products-into-5-categories'] };
 
   var T = {
-    bn: { of: 'প্রশ্ন', next: 'পরের প্রশ্ন →', finish: 'ফলাফল দেখুন →', dyk: 'জানেন কি?', src: 'সূত্র', doneH: 'ধন্যবাদ! আপনি আজ ১০টি নতুন তথ্য জানলেন।', doneP: 'আপনার উত্তর মহাখালীতে বোতল সংগ্রহের পরিকল্পনায় কাজে লাগবে। বন্ধুদের সঙ্গে জরিপটি শেয়ার করুন—তাঁরাও নতুন কিছু জানুক।', bonus: 'বোনাস তথ্য', saved: 'আপনার উত্তর নাম-পরিচয় ছাড়াই জমা হয়েছে।', notSaved: '', share: 'WhatsApp-এ শেয়ার করুন', copy: 'লিংক কপি করুন', copied: 'লিংক কপি হয়েছে', again: 'আবার শুরু করুন', all: 'আজ যা জানলেন', shareText: 'বোতল নিয়ে ২ মিনিটের একটি জরিপ—প্রতিটি উত্তরে একটি নতুন তথ্য! ' },
-    en: { of: 'Question', next: 'Next question →', finish: 'See my results →', dyk: 'Did you know?', src: 'Source', doneH: 'Thank you! You learned 10 new facts today.', doneP: 'Your answers will help plan easier bottle collection in Mohakhali. Share the survey with friends so they can learn something new too.', bonus: 'Bonus fact', saved: 'Your answers were saved anonymously.', notSaved: '', share: 'Share on WhatsApp', copy: 'Copy link', copied: 'Link copied', again: 'Start again', all: 'What you learned today', shareText: 'A 2-minute survey about bottles — every answer teaches you something new! ' }
+    bn: { cheers: ['দারুণ!', 'চমৎকার!', 'বাহ্‌!', 'অসাধারণ!', 'খুব ভালো!'], unlocked: 'নতুন তথ্য আনলক হলো', of: 'প্রশ্ন', next: 'পরের প্রশ্ন →', finish: 'ফলাফল দেখুন →', dyk: 'জানেন কি?', src: 'সূত্র', doneH: 'ধন্যবাদ! আপনি আজ ১০টি নতুন তথ্য জানলেন।', doneP: 'আপনার উত্তর মহাখালীতে বোতল সংগ্রহের পরিকল্পনায় কাজে লাগবে। বন্ধুদের সঙ্গে জরিপটি শেয়ার করুন—তাঁরাও নতুন কিছু জানুক।', bonus: 'বোনাস তথ্য', saved: 'আপনার উত্তর নাম-পরিচয় ছাড়াই জমা হয়েছে।', notSaved: '', share: 'WhatsApp-এ শেয়ার করুন', copy: 'লিংক কপি করুন', copied: 'লিংক কপি হয়েছে', again: 'আবার শুরু করুন', all: 'আজ যা জানলেন', shareText: 'বোতল নিয়ে ২ মিনিটের একটি জরিপ—প্রতিটি উত্তরে একটি নতুন তথ্য! ' },
+    en: { cheers: ['Nice!', 'Great!', 'Brilliant!', 'Awesome!', 'Well done!'], unlocked: 'New fact unlocked', of: 'Question', next: 'Next question →', finish: 'See my results →', dyk: 'Did you know?', src: 'Source', doneH: 'Thank you! You learned 10 new facts today.', doneP: 'Your answers will help plan easier bottle collection in Mohakhali. Share the survey with friends so they can learn something new too.', bonus: 'Bonus fact', saved: 'Your answers were saved anonymously.', notSaved: '', share: 'Share on WhatsApp', copy: 'Copy link', copied: 'Link copied', again: 'Start again', all: 'What you learned today', shareText: 'A 2-minute survey about bottles — every answer teaches you something new! ' }
   };
   var root = document.documentElement;
   function L() { return root.dataset.lang === 'en' ? 'en' : 'bn'; }
@@ -96,25 +96,41 @@
       var b = el('button', 'opt', L() === 'bn' ? o[1] : o[2]); b.type = 'button';
       if (state.answers[q.id] === o[0]) b.classList.add('picked');
       b.setAttribute('aria-pressed', String(state.answers[q.id] === o[0]));
-      b.addEventListener('click', function () { state.answers[q.id] = o[0]; state.answered = true; render(); var nx = app.querySelector('.next'); if (nx) nx.focus({ preventScroll: true }); });
+      b.addEventListener('click', function () { if (state.answers[q.id] == null) state.fresh = q.id; state.answers[q.id] = o[0]; state.answered = true; render(); var nx = app.querySelector('.next'); if (nx) nx.focus({ preventScroll: true }); });
       opts.append(b);
     });
     app.append(opts);
     if (state.answers[q.id] != null) {
-      app.append(factBox(q.f, q.s));
+      var count = Object.keys(state.answers).length;
+      var bar2 = el('div', 'reward' + (state.fresh === q.id ? ' pop' : ''));
+      var bulb = el('span', 'bulb', '💡'); bulb.setAttribute('aria-hidden', 'true');
+      var txt = el('div', 'reward-t');
+      txt.append(el('b', null, tr('cheers')[state.i % tr('cheers').length] + ' '), el('span', null, tr('unlocked')));
+      var chip = el('span', 'chip', '💡 ' + bnNum(count) + ' / ' + bnNum(Q.length + 1));
       var last = state.i === Q.length - 1;
       var nx = el('button', 'button next', last ? tr('finish') : tr('next')); nx.type = 'button';
       nx.addEventListener('click', function () {
-        state.i++; if (state.i >= Q.length) submit();
+        state.i++; state.fresh = null; if (state.i >= Q.length) submit();
         render(); var hh = app.querySelector('.q, .done-h'); if (hh) hh.focus({ preventScroll: true });
-        app.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        var top = app.getBoundingClientRect().top + window.scrollY - 110; window.scrollTo({ top: top, behavior: 'smooth' });
       });
-      app.append(nx);
+      bar2.append(bulb, txt, chip, nx);
+      app.append(bar2);
+      var fb = factBox(q.f, q.s); app.append(fb);
+      if (state.fresh === q.id) {
+        var rb = fb.getBoundingClientRect();
+        if (rb.bottom > window.innerHeight - 8) {
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var tgt = window.scrollY + Math.min(rb.bottom - window.innerHeight + 16, bar2.getBoundingClientRect().top - 90);
+          window.scrollTo({ top: tgt, behavior: reduce ? 'auto' : 'smooth' });
+        }
+      }
+      state.fresh = null;
     }
   }
 
   function renderDone() {
-    var d = el('h2', 'done-h', tr('doneH')); d.tabIndex = -1; app.append(d);
+    var trophy = el('div', 'trophy', '🏆'); trophy.setAttribute('aria-hidden', 'true'); app.append(trophy); var d = el('h2', 'done-h', tr('doneH')); d.tabIndex = -1; app.append(d); app.append(el('p', 'chip big-chip', '💡 ' + bnNum(Q.length + 1) + ' / ' + bnNum(Q.length + 1)));
     app.append(el('p', null, tr('doneP')));
     if (state.sent === true) app.append(el('p', 'saved', tr('saved')));
     app.append(factBox(BONUS.f, BONUS.s, tr('bonus')));
